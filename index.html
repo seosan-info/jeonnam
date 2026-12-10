@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전남 통합 생활정보 | 순천·여수·광양 3개 시</title>
-<meta name="description" content="전남 3개 시를 한눈에. 순천·여수·광양의 병의원·약국·마트·놀이터·아이 나들이·축제·버스노선 정보를 지역별 사이트에서 골라 보세요.">
+<title>전남 통합 생활정보 | 광주·순천·여수·목포·광양·나주·무안 7개 시군</title>
+<meta name="description" content="전남 7개 시군을 한눈에. 광주·순천·여수·목포·광양·나주·무안의 병의원·약국·마트·놀이터·아이 나들이·축제·버스노선 정보를 지역별 사이트에서 골라 보세요.">
 <meta name="theme-color" content="#1f6b52">
 <meta property="og:type" content="website">
-<meta property="og:title" content="전남 통합 생활정보 — 순천·여수·광양 한눈에">
-<meta property="og:description" content="순천·여수·광양. 사는 동네 생활정보를 한 곳에서 골라 보세요. 병의원·약국부터 마트·놀이터·축제·버스노선표까지.">
+<meta property="og:title" content="전남 통합 생활정보 — 광주·순천·여수·목포·광양·나주·무안 한눈에">
+<meta property="og:description" content="광주·순천·여수·목포·광양·나주·무안. 사는 동네 생활정보를 한 곳에서 골라 보세요. 병의원·약국부터 마트·놀이터·축제·버스노선표까지.">
 <meta property="og:url" content="https://seosan-info.github.io/jeonnam/">
 <meta property="og:site_name" content="전남 통합 생활정보">
 <meta property="og:image" content="https://seosan-info.github.io/jeonnam/og.jpg">
@@ -20,8 +20,8 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://seosan-info.github.io/jeonnam/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="전남 통합 생활정보 — 순천·여수·광양 한눈에">
-<meta name="twitter:description" content="순천·여수·광양 생활정보를 한 곳에서.">
+<meta name="twitter:title" content="전남 통합 생활정보 — 광주·순천·여수·목포·광양·나주·무안 한눈에">
+<meta name="twitter:description" content="광주·순천·여수·목포·광양·나주·무안 생활정보를 한 곳에서.">
 <meta name="twitter:image" content="https://seosan-info.github.io/jeonnam/og.jpg">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -160,7 +160,8 @@ img{max-width:100%}
 .hero-install:focus-visible{outline:3px solid rgba(255,255,255,.85);outline-offset:2px}
 
 /* ── 지역 선택 (지역명 + 좌측 액센트·우측 화살표, 한 화면 그리드) ─────────
-   · 전남 동부권 3개 시. 2025년 12월 말 주민등록 인구 많은 순(순천 → 여수 → 광양).
+   · 전남 7개 시군. 2026년 12월 주민등록 인구 많은 순
+     (광주 143만 → 순천 27.9만 → 여수 27.0만 → 목포 21.1만 → 광양 15.7만 → 나주 11.7만 → 무안 9.3만).
    · 카드 표면은 순백 대신 아주 은은한 상하 그라데이션 + 지역색 미세한 빛.
    · 좌측 얇은 액센트 바 · 우측 둥근 → 배지로 '누르면 이동' 느낌을 준다. */
 main{flex:1 0 auto;display:flex;flex-direction:column;padding-top:8px;padding-bottom:4px}
@@ -191,9 +192,13 @@ main{flex:1 0 auto;display:flex;flex-direction:column;padding-top:8px;padding-bo
 .card b{display:block;font-size:clamp(17px,4.9vw,20px);font-weight:800;letter-spacing:-.05em;line-height:1.2;
   color:var(--ink);word-break:keep-all;white-space:nowrap;text-align:center}
 /* 지역별 은은한 색 포인트 */
+.card[data-r="gwangju"]{--c:#3f5fa6;--cb:rgba(63,95,166,.13);--ct:rgba(63,95,166,.055)}
 .card[data-r="suncheon"]{--c:#2b7a5f;--cb:rgba(43,122,95,.13);--ct:rgba(43,122,95,.055)}
 .card[data-r="yeosu"]{--c:#2f7fa8;--cb:rgba(47,127,168,.13);--ct:rgba(47,127,168,.055)}
+.card[data-r="mokpo"]{--c:#a9552f;--cb:rgba(169,85,47,.14);--ct:rgba(169,85,47,.06)}
 .card[data-r="gwangyang"]{--c:#a9701a;--cb:rgba(169,112,26,.14);--ct:rgba(169,112,26,.06)}
+.card[data-r="naju"]{--c:#5f7a35;--cb:rgba(95,122,53,.14);--ct:rgba(95,122,53,.06)}
+.card[data-r="muan"]{--c:#7f5f9e;--cb:rgba(127,95,158,.14);--ct:rgba(127,95,158,.06)}
 .card:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .card:active{transform:translateY(0) scale(.98);
   box-shadow:0 1px 2px rgba(21,94,54,.07)}
@@ -207,9 +212,9 @@ main{flex:1 0 auto;display:flex;flex-direction:column;padding-top:8px;padding-bo
   .card,.card::before,.card .ar{transition:none}
 }
 
-/* 지역이 3곳(홀수)이라 모바일 2열에서는 마지막 한 장이 혼자 남는다
+/* 지역이 7곳(홀수)이라 모바일 2열에서는 마지막 한 장이 혼자 남는다
    → 모바일에서는 그 한 장만 가운데 한 칸 폭으로 두고,
-      태블릿·PC에서는 세 칸이 한 줄을 나란히 채운다. */
+      태블릿·PC에서는 칸을 늘려 마지막 줄이 비지 않게 채운다. */
 .regions li:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}
 .regions li:last-child:nth-child(odd) .card{flex:0 0 calc(50% - 3.5px)}
 @media(min-width:600px){
@@ -248,13 +253,16 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
   .hero-install{padding:5px 8px;font-size:11px}
 }
 
-/* 태블릿·PC: 3열 한 줄 (지역이 순천·여수·광양 세 곳) */
+/* 태블릿 3열 · PC 4열 (지역이 7곳: 4+3으로 두 줄을 채운다) */
 @media(min-width:600px){
   :root{--row-h:clamp(60px,8.2vh,68px)}
   .regions{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero h1{font-size:clamp(26px,3.2vw,34px)}
   .hero .sub{font-size:clamp(13.4px,1.3vw,15px)}
   main{padding-top:12px}
+}
+@media(min-width:940px){
+  .regions{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(min-width:900px){
   :root{--row-h:clamp(64px,8vh,70px)}
@@ -269,7 +277,7 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
   .footnote{margin-top:16px}
 }
 /* PC에서도 지역 버튼은 히어로 바로 아래에 붙여 둔다.
-   (지역 허브는 카드가 많아 화면 가운데에 두지만, 전남은 3장이라 위쪽에 모아야 깔끔하다) */
+   (지역 허브는 카드가 많아 화면 가운데에 두지만, 전남은 7장이라 위쪽에 모아야 깔끔하다) */
 @media(min-width:900px){
   main{padding-top:18px}
 }
@@ -315,7 +323,7 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
         <h1><span class="mark">전남 통합 생활정보</span></h1>
         <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
       </div>
-      <p class="sub">순천·여수·광양, 사는 동네 생활정보를 한눈에 골라 보세요.</p>
+      <p class="sub">광주·순천·여수·목포·광양·나주·무안, 사는 동네 생활정보를 한눈에 골라 보세요.</p>
     </div>
   </div>
 </header>
@@ -323,9 +331,13 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
 <main class="wrap">
   <div class="regions-wrap">
     <ul class="regions" aria-label="지역 생활정보 선택">
+      <li><a class="card" data-r="gwangju" href="https://seosan-info.github.io/gwangju/"><b>광주광역시</b><span class="ar" aria-hidden="true"></span></a></li>
       <li><a class="card" data-r="suncheon" href="https://seosan-info.github.io/suncheon/"><b>순천시</b><span class="ar" aria-hidden="true"></span></a></li>
       <li><a class="card" data-r="yeosu" href="https://seosan-info.github.io/yeosu/"><b>여수시</b><span class="ar" aria-hidden="true"></span></a></li>
+      <li><a class="card" data-r="mokpo" href="https://seosan-info.github.io/mokpo/"><b>목포시</b><span class="ar" aria-hidden="true"></span></a></li>
       <li><a class="card" data-r="gwangyang" href="https://seosan-info.github.io/gwangyang/"><b>광양시</b><span class="ar" aria-hidden="true"></span></a></li>
+      <li><a class="card" data-r="naju" href="https://seosan-info.github.io/naju/"><b>나주시</b><span class="ar" aria-hidden="true"></span></a></li>
+      <li><a class="card" data-r="muan" href="https://seosan-info.github.io/muan/"><b>무안군</b><span class="ar" aria-hidden="true"></span></a></li>
     </ul>
 
     <div class="footnote">
@@ -337,7 +349,7 @@ footer .fnote{flex:1 1 100%;margin:6px 0 0;font-size:11px;line-height:1.5;color:
 
 <footer>
   <div class="fw">
-    <span class="fl"><span class="fdot"></span>전남 통합 생활정보 · 지역 3곳 · 네이버지도·카카오맵 교차확인</span>
+    <span class="fl"><span class="fdot"></span>전남 통합 생활정보 · 지역 7곳 · 네이버지도·카카오맵 교차확인</span>
     <span class="fright"><a href="#top" id="totop">맨 위로</a></span>
     <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
     <p class="fnote">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
